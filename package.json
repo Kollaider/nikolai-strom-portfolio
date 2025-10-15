@@ -23,5 +23,6 @@
   },
   "devDependencies": {
     "@types/node": "^24.7.2"
-  }
+  },
+  "homepage": "https://github.com/Kollaider/nikolai-strom-portfolio/"
 }
