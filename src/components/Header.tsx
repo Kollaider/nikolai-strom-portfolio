@@ -1,5 +1,6 @@
 import React from 'react';
 import { PersonalInfo } from '../types';
+import '../styles/Header.css';
 
 const Header: React.FC<{ data: PersonalInfo }> = ({ data }) => {
   return (
@@ -13,7 +14,7 @@ const Header: React.FC<{ data: PersonalInfo }> = ({ data }) => {
               📍 {data.contact.location}
             </p>
             <p className="header-summary">
-              {data.summary}...
+              {data.summary}
             </p>
             
             <div className="header-contact">
@@ -75,218 +76,16 @@ const Header: React.FC<{ data: PersonalInfo }> = ({ data }) => {
           </div>
           
           <div className="header-image">
-            <div className="profile-image">
-                <img 
-                src="/profile.jpeg" 
-                alt="Nikolai Strom - Software Engineer"
-                className="profile-photo"
-                />
+            <div className="profile-placeholder">
+              <div className="profile-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+              </div>
             </div>
-            </div>
+          </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .header {
-          min-height: 100vh;
-          display: flex;
-          align-items: center;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          color: white;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .header::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,0 1000,1000"/></svg>');
-          background-size: cover;
-        }
-
-        .header-content {
-          display: grid;
-          grid-template-columns: 2fr 1fr;
-          gap: 4rem;
-          align-items: center;
-          position: relative;
-          z-index: 1;
-        }
-
-        .header-name {
-          font-size: 3.5rem;
-          font-weight: 700;
-          margin-bottom: 0.5rem;
-          background: linear-gradient(45deg, #fff, #e0e7ff);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-
-        .header-title {
-          font-size: 1.5rem;
-          font-weight: 400;
-          margin-bottom: 1rem;
-          opacity: 0.9;
-        }
-
-        .header-location {
-          font-size: 1.1rem;
-          margin-bottom: 1.5rem;
-          opacity: 0.8;
-        }
-
-        .header-summary {
-          font-size: 1.1rem;
-          line-height: 1.7;
-          margin-bottom: 2rem;
-          opacity: 0.9;
-          max-width: 600px;
-        }
-
-        .header-contact {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-          margin-bottom: 2rem;
-        }
-
-        .contact-link {
-          color: white;
-          text-decoration: none;
-          opacity: 0.9;
-          transition: opacity 0.3s ease;
-        }
-
-        .contact-link:hover {
-          opacity: 1;
-        }
-
-        .header-social {
-          display: flex;
-          gap: 1rem;
-          margin-bottom: 2rem;
-        }
-
-        .social-link {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          color: white;
-          text-decoration: none;
-          padding: 0.5rem 1rem;
-          border: 2px solid rgba(255, 255, 255, 0.3);
-          border-radius: 8px;
-          transition: all 0.3s ease;
-          background: rgba(255, 255, 255, 0.1);
-          backdrop-filter: blur(10px);
-        }
-
-        .social-link:hover {
-          background: rgba(255, 255, 255, 0.2);
-          border-color: rgba(255, 255, 255, 0.5);
-          transform: translateY(-2px);
-        }
-
-        .header-actions {
-          display: flex;
-          gap: 1rem;
-          flex-wrap: wrap;
-        }
-
-        .header-image {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-
-        .profile-image {
-        width: 300px;
-        height: 300px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 4px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        animation: float 6s ease-in-out infinite;
-        }
-
-        .profile-photo {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        }
-
-        .profile-icon {
-          color: rgba(255, 255, 255, 0.7);
-        }
-
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-        }
-
-        @media (max-width: 768px) {
-          .header-content {
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            text-align: center;
-          }
-
-          .header-name {
-            font-size: 2.5rem;
-          }
-
-          .header-social {
-            justify-content: center;
-          }
-
-          .header-actions {
-            justify-content: center;
-          }
-
-          .profile-placeholder {
-            width: 200px;
-            height: 200px;
-          }
-
-          .profile-icon svg {
-            width: 60px;
-            height: 60px;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .header-name {
-            font-size: 2rem;
-          }
-
-          .header-social {
-            flex-direction: column;
-            align-items: center;
-          }
-
-          .social-link {
-            width: 100%;
-            max-width: 200px;
-            justify-content: center;
-          }
-
-          .header-actions {
-            flex-direction: column;
-            align-items: center;
-          }
-
-          .btn {
-            width: 100%;
-            max-width: 250px;
-          }
-        }
-      `}</style>
     </header>
   );
 };

@@ -11,7 +11,7 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: true
   },
-  base: '/nikolai-strom-portfolio/', // Замените на имя вашего репозитория
+  base: '/nikolai-strom-portfolio/',
   preview: {
     port: 3000
   }

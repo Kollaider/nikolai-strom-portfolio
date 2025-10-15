@@ -20,7 +20,7 @@ export interface Experience {
   description: string;
   responsibilities: string[];
   achievements?: string[];
-  techStack?: string[];
+  techStack?: string | string[];
   teamSize?: string;
 }
 
