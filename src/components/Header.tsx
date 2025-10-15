@@ -1,6 +1,8 @@
 import React from 'react';
 import { PersonalInfo } from '../types';
 import '../styles/Header.css';
+import profileImage from '@/assets/profile.jpeg'
+
 
 const Header: React.FC<{ data: PersonalInfo }> = ({ data }) => {
   return (
@@ -78,7 +80,7 @@ const Header: React.FC<{ data: PersonalInfo }> = ({ data }) => {
         <div className="header-image">
           <div className="profile-image">
             <img
-              src="public/profile.jpeg"
+              src={profileImage}
               alt="Nikolai Strom - Software Engineer"
               className="profile-photo"
             />
