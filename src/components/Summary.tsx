@@ -26,7 +26,7 @@ const Summary: React.FC<{ data: PersonalInfo }> = ({ data }) => {
                 </svg>
               </div>
               <h3>5+ Years Experience</h3>
-              <p>Building scalable Python backend systems with modern frameworks and best practices.</p>
+              <p>Python-first backends—async FastAPI, workers, queues—and shipping reliable APIs in production.</p>
             </div>
             
             <div className="highlight-card">
@@ -35,8 +35,8 @@ const Summary: React.FC<{ data: PersonalInfo }> = ({ data }) => {
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                 </svg>
               </div>
-              <h3>Full-Stack Solutions</h3>
-              <p>Delivering end-to-end solutions from backend APIs to frontend interfaces and deployment.</p>
+              <h3>Integrations &amp; Frontends</h3>
+              <p>Third-party APIs, document and AI tooling, and hands-on Next.js support when the team needs it.</p>
             </div>
             
             <div className="highlight-card">
@@ -45,8 +45,8 @@ const Summary: React.FC<{ data: PersonalInfo }> = ({ data }) => {
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-6h2v6zm0-8h-2V7h2v4z"/>
                 </svg>
               </div>
-              <h3>Performance Focused</h3>
-              <p>Optimizing systems for high performance with caching, async processing, and efficient database queries.</p>
+              <h3>Quality &amp; Architecture</h3>
+              <p>Clean architecture, solid typing, reviews, and maintainable design for long-lived systems.</p>
             </div>
           </div>
         </div>

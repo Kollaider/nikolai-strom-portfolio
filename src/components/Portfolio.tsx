@@ -5,21 +5,53 @@ import '../styles/AllComponents.css';
 const Portfolio: React.FC<{ data: PersonalInfo }> = ({ data }) => {
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
 
+  const projectCategoryLabels = [
+    "Sales Automation",
+    "Compliance & TrustLayer",
+    "AI & Retrieval",
+    "NFT Marketplace",
+    "AI Platform",
+    "Sports Analytics"
+  ];
+
   const projectDetails = [
     {
       ...data.projects[0],
       features: [
-        "Sales cycle automation from lead generation to proposal creation",
-        "Integration with multiple third-party APIs (OpenAI, HubSpot, Apollo)",
-        "Asynchronous background tasks with Taskiq + Redis",
-        "Secure file storage with MinIO",
-        "Real-time notifications and analytics"
+        "Sales cycle automation from lead generation through estimation and proposals",
+        "Enrichment and outreach integrations; uv workspace with lead-scoring library",
+        "FastAPI, SQLAlchemy 2 (async), Taskiq, Redis, MinIO, Motor where needed",
+        "Third-party APIs (OpenAI, HubSpot, Apollo, SendGrid, and others) with resilient httpx patterns",
+        "Next.js/TypeScript support, Docker Compose environments, Sentry monitoring"
       ],
-      challenges: "Integrating multiple external services while maintaining performance and reliability",
-      impact: "Streamlined sales process and reduced manual workload for sales teams"
+      challenges:
+        "Coordinating many external services, async workers, and data stores while keeping APIs predictable and observable",
+      impact: "Less manual work for sales teams and clearer pipeline quality signals"
     },
     {
       ...data.projects[1],
+      features: [
+        "TrustLayer-backed sync of parties, documents, projects, and compliance entities",
+        "FastAPI, SQLAlchemy, Alembic, PostgreSQL with incremental sync patterns",
+        "SendGrid email, S3-compatible storage (aioboto3), Redis for cache/coordination",
+        "Next.js admin and client portals plus central SSO; Ant Design UI alignment"
+      ],
+      challenges: "Reliable incremental sync, retries (tenacity), and spreadsheet-oriented data exchange (openpyxl)",
+      impact: "Single backend surface for admin, client, and SSO experiences around compliance data"
+    },
+    {
+      ...data.projects[2],
+      features: [
+        "PostgreSQL plus Qdrant vector search; optional MS SQL connectivity",
+        "LangChain-style agents including natural-language-to-SQL flows",
+        "Streamlit surface for demos or internal exploration",
+        "Docker Compose and uv-based dependency layout"
+      ],
+      challenges: "Grounding retrieval and agent tools safely against real enterprise schemas",
+      impact: "Faster internal experimentation with RAG and agent workflows"
+    },
+    {
+      ...data.projects[3],
       features: [
         "Music streaming service with NFT marketplace",
         "Real-time chat using Django Channels",
@@ -31,7 +63,7 @@ const Portfolio: React.FC<{ data: PersonalInfo }> = ({ data }) => {
       impact: "Created a comprehensive platform for music artists to monetize their work"
     },
     {
-      ...data.projects[2],
+      ...data.projects[4],
       features: [
         "AI-powered image generation platform",
         "32 different generation types and workflows",
@@ -43,7 +75,7 @@ const Portfolio: React.FC<{ data: PersonalInfo }> = ({ data }) => {
       impact: "Enabled creative professionals to generate high-quality images using advanced AI"
     },
     {
-      ...data.projects[3],
+      ...data.projects[5],
       features: [
         "Sports data analysis microservice system",
         "Real-time match telemetry processing",
@@ -70,10 +102,7 @@ const Portfolio: React.FC<{ data: PersonalInfo }> = ({ data }) => {
               <div className="project-header">
                 <h3 className="project-name">{project.name}</h3>
                 <div className="project-category">
-                  {index === 0 && "Sales Automation"}
-                  {index === 1 && "NFT Marketplace"}
-                  {index === 2 && "AI Platform"}
-                  {index === 3 && "Sports Analytics"}
+                  {projectCategoryLabels[index] ?? "Project"}
                 </div>
               </div>
               
