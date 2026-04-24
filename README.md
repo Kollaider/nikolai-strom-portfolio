@@ -58,6 +58,8 @@ npm run dev
 
 4. Open your browser and navigate to `http://localhost:3000`
 
+**Contact form:** the site does not send email by itself. Submissions go through **Formspree**; create a form at [formspree.io](https://formspree.io), then set `FORMSPREE_ENDPOINT` in `src/components/Contact.tsx`. Details are in **Contact form and Formspree** below.
+
 ### Build for Production
 
 ```bash
@@ -112,13 +114,40 @@ To customize this website for your own use:
 3. **Add Sections**: Create new components and add them to `App.tsx`
 4. **Modify Styling**: Update the CSS-in-JS styles in each component
 
-## 📧 Contact Form
+## 📧 Contact form and Formspree
 
-The contact form is integrated with Formspree. To use your own Formspree endpoint:
+**In short:** sign up at Formspree, create a form, paste its `https://formspree.io/f/…` URL into `FORMSPREE_ENDPOINT` in [`src/components/Contact.tsx`](src/components/Contact.tsx), confirm your inbox when Formspree emails you, then test from the deployed site URL if Formspree asks you to allow the domain.
 
-1. Sign up at [Formspree](https://formspree.io/)
-2. Create a new form
-3. Replace the form action URL in `src/components/Contact.tsx`
+The **Contact** section uses a normal HTML form (`name`, `email`, `subject`, `message`) with `action` / `method="POST"` pointing at that URL. JavaScript still `fetch`es the same endpoint with `FormData` plus `Accept: application/json` so the page can show success or error without leaving the site.
+
+### Field names (must match the UI)
+
+| Form field | `name` attribute | Notes |
+|------------|------------------|--------|
+| Name | `name` | Required |
+| Email | `email` | Required; also sent as Formspree `_replyto` so you can reply from your inbox |
+| Subject | `subject` | Required; copied into Formspree `_subject` (email subject line) |
+| Message | `message` | Required |
+
+If you add or rename inputs, update both the JSX in [`src/components/Contact.tsx`](src/components/Contact.tsx) and the `FormData` handling in `handleSubmit` so Formspree still receives the fields you expect.
+
+### Connect your own Formspree form
+
+1. Create a free account at [formspree.io](https://formspree.io/) and add a **New form**.
+2. Copy the form endpoint (looks like `https://formspree.io/f/xxxxxxxx`).
+3. In `src/components/Contact.tsx`, set `FORMSPREE_ENDPOINT` to that URL (replace the existing value).
+4. Confirm the email address Formspree shows you (first submission may ask for verification).
+5. After deploying to **GitHub Pages** (or another domain), open the form in the **production** URL and send a test message. In the Formspree dashboard, add/trust that domain if prompted (helps with spam filtering and deliverability).
+
+### Behaviour implemented in code
+
+- Submissions use `POST` with `Accept: application/json` so Formspree returns JSON and the UI can show success/error without a full page redirect.
+- `_subject` and `_replyto` are set in `handleSubmit` from the subject line and the visitor’s email.
+
+### If something fails
+
+- **404 on submit:** the form id in the URL is wrong, the form was removed, or the project lives under another Formspree account. Create or copy the correct endpoint and update `FORMSPREE_ENDPOINT`.
+- **No email:** check spam, complete Formspree’s first-time email verification, and confirm the production domain is allowed in the Formspree dashboard if required.
 
 ## 🌐 Deployment
 
