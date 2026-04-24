@@ -4,7 +4,7 @@ export const personalInfo: PersonalInfo = {
   name: "Nikolai Strom",
   title: "Software Engineer",
   summary:
-    "Experienced Software Engineer with 5+ years of Python backend work, recently focused on async FastAPI services spanning B2B sales automation, TrustLayer-based compliance portals, document ingestion and OCR pipelines, and internal AI tooling (LangChain, vector search). Strong in REST APIs, background workers and queues, third-party integrations, and containerized delivery; supports Next.js frontends when the team needs it. Cares about clean architecture, solid typing and review culture, and maintainable system design.",
+    "Experienced Software Engineer with 6 years of Python backend work, recently focused on async FastAPI services spanning B2B sales automation, TrustLayer-based compliance portals, document ingestion and OCR pipelines, and internal AI tooling (LangChain, vector search). Strong in REST APIs, background workers and queues, third-party integrations, and containerized delivery; supports Next.js frontends when the team needs it. Cares about clean architecture, solid typing and review culture, and maintainable system design.",
   contact: {
     email: "nikolai.strom87@gmail.com",
     phone: "+375 29 129-22-99",

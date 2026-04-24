@@ -1,12 +1,12 @@
 # Nikolai Strom
 **Software Engineer**  
 📍 Minsk, Belarus | 📞 +375 29 129-22-99 | 📧 nikolai.strom87@gmail.com  
-🔗 Telegram: [@Strom3000](https://t.me/Strom3000) | GitHub: [Kollaider](https://github.com/Kollaider) | LinkedIn: [Nikolai Strom](https://linkedin.com/in/nikolai-strom) | Interactive CV: [nikolai-strom-portfolio](https://kollaider.github.io/nikolai-strom-portfolio/)
+🔗 Telegram: [@Strom3000](https://t.me/Strom3000) | GitHub: [Kollaider](https://github.com/Kollaider) | LinkedIn: [Nikolai Strom](https://www.linkedin.com/in/nikolaistrom/) | Interactive CV: [nikolai-strom-portfolio](https://kollaider.github.io/nikolai-strom-portfolio/)
 
 ---
 
 ## Summary
-Experienced Software Engineer with 5+ years of Python backend work, recently focused on async FastAPI services spanning B2B sales automation, TrustLayer-based compliance portals, document ingestion and OCR pipelines, and internal AI tooling (LangChain, vector search). Strong in REST APIs, background workers and queues, third-party integrations, and containerized delivery; supports Next.js frontends when the team needs it. Cares about clean architecture, solid typing and review culture, and maintainable system design.
+Experienced Software Engineer with 6 years of Python backend work, recently focused on async FastAPI services spanning B2B sales automation, TrustLayer-based compliance portals, document ingestion and OCR pipelines, and internal AI tooling (LangChain, vector search). Strong in REST APIs, background workers and queues, third-party integrations, and containerized delivery; supports Next.js frontends when the team needs it. Cares about clean architecture, solid typing and review culture, and maintainable system design.
 
 ---
 

@@ -174,7 +174,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Nikolai Strom**
 - Email: nikolai.strom87@gmail.com
-- LinkedIn: [Nikolai Strom](https://linkedin.com/in/nikolai-strom)
+- LinkedIn: [Nikolai Strom](https://www.linkedin.com/in/nikolaistrom/)
 - GitHub: [Kollaider](https://github.com/Kollaider)
 - Telegram: [@Strom3000](https://t.me/Strom3000)
 
