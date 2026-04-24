@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { PersonalInfo } from '../types';
 import '../styles/AllComponents.css';
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjgjlbkz';
+
 const Contact: React.FC<{ data: PersonalInfo }> = ({ data }) => {
   const [formData, setFormData] = useState({
     name: '',
@@ -20,19 +22,21 @@ const Contact: React.FC<{ data: PersonalInfo }> = ({ data }) => {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
+    const form = e.currentTarget;
+    const payload = new FormData(form);
+    payload.set('_subject', formData.subject.trim() || 'Message from portfolio site');
+    payload.set('_replyto', formData.email);
+
     try {
-      // Using Formspree for form submission
-      const response = await fetch('https://formspree.io/f/xqkoqjqw', {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        body: payload,
+        headers: { Accept: 'application/json' },
       });
 
       if (response.ok) {
@@ -41,7 +45,7 @@ const Contact: React.FC<{ data: PersonalInfo }> = ({ data }) => {
       } else {
         setSubmitStatus('error');
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -140,7 +144,12 @@ const Contact: React.FC<{ data: PersonalInfo }> = ({ data }) => {
           </div>
 
           <div className="contact-form-container">
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form
+              className="contact-form"
+              action={FORMSPREE_ENDPOINT}
+              method="POST"
+              onSubmit={handleSubmit}
+            >
               <h3>Send me a message</h3>
               
               <div className="form-group">

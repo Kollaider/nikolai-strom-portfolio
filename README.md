@@ -126,8 +126,16 @@ This website can be deployed to any static hosting service:
 
 - **Vercel**: Connect your GitHub repository
 - **Netlify**: Drag and drop the `dist` folder
-- **GitHub Pages**: Use GitHub Actions for automatic deployment
 - **AWS S3**: Upload the `dist` folder to an S3 bucket
+
+### GitHub Pages (this repo)
+
+The app uses `base: '/nikolai-strom-portfolio/'` in `vite.config.ts` so asset paths match GitHub Pages under that repository name.
+
+1. `npm run build`
+2. `npm run deploy` — publishes `dist` to the `gh-pages` branch via the `gh-pages` package
+
+In the GitHub repo: **Settings → Pages**, set the source branch to **`gh-pages`** at **`/` (root)**. After deploy, the site updates within a minute or two (hard-refresh if you see a cached build).
 
 ## 📄 License
 
